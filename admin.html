@@ -28,8 +28,8 @@
 </script>
 <meta name="theme-color" content="#222222">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3n4iAq2xt4dMMDlV5Q6T9lQK7zv1I=" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
@@ -6896,9 +6896,16 @@ function openBranchMap(index) {
             });
         }
 
-        map.invalidateSize();
-        requestAnimationFrame(() => map.invalidateSize());
-        setTimeout(() => map.invalidateSize(), 150);
+        map.invalidateSize({ pan: false });
+        requestAnimationFrame(() => {
+            map.invalidateSize({ pan: false });
+            map.setView(map.getCenter(), map.getZoom(), { animate: false });
+        });
+        setTimeout(() => map.invalidateSize({ pan: false }), 150);
+        if(typeof ResizeObserver !== 'undefined' && !map._branchResizeObserver) {
+            map._branchResizeObserver = new ResizeObserver(() => map.invalidateSize({ pan: false }));
+            map._branchResizeObserver.observe(mapEl);
+        }
     }, 50);
 }
 
