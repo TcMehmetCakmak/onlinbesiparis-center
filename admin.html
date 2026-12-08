@@ -28,6 +28,8 @@
 </script>
 <meta name="theme-color" content="#222222">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3n4iAq2xt4dMMDlV5Q6T9lQK7zv1I=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
@@ -6549,6 +6551,9 @@ function renderBranches() {
                 <div style="display:flex; flex-direction:column; gap:8px;">
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <input id="branchAddressReadonly_${index}" type="text" readonly placeholder="Adres seçmek için tıklayın" style="flex:1; min-width:200px; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:14px; margin:0; cursor:pointer;" value="${b.address || ''}" onclick="document.getElementById('branchAddressModal_${index}').classList.remove('hidden')">
+                        <button type="button" class="btn btn-light" style="padding:10px 15px; border-radius:8px; display:flex; align-items:center; gap:6px; font-size:13px; white-space:nowrap;" onclick="openBranchMap(${index})">
+                            <span style="font-size:16px;">🗺️</span> Haritadan Seç
+                        </button>
                         <button type="button" class="btn btn-dark" style="padding:10px 15px; border-radius:8px; display:flex; align-items:center; gap:6px; font-size:13px; white-space:nowrap;" onclick="autoLocateAdminBranch(${index})">
                             <span style="font-size:16px;">📍</span> Konumumu Bul
                         </button>
@@ -6556,6 +6561,18 @@ function renderBranches() {
                     <div><span class="muted" style="font-size:13px;" id="branchStatus_${index}">${b.lat ? 'Konum: ' + b.lat.toFixed(4) + ', ' + b.lng.toFixed(4) : 'Konum seçilmedi'}</span></div>
                 </div>
                 
+                <div id="branchMapModal_${index}" class="modal hidden" style="z-index:10002;">
+                    <div style="background:#fff; width:94%; max-width:760px; padding:16px; border-radius:12px; position:relative;">
+                        <button type="button" onclick="closeBranchMap(${index})" style="position:absolute; top:10px; right:12px; z-index:1005; background:#fff; border:1px solid #ddd; border-radius:50%; width:36px; height:36px; font-size:20px; cursor:pointer;">&times;</button>
+                        <h2 style="margin:0 44px 12px 0; font-size:18px;">Haritadan Konum Seç</h2>
+                        <div id="branchMap_${index}" style="width:100%; height:420px; max-height:60vh; border-radius:10px; border:1px solid #ddd;"></div>
+                        <div id="branchMapStatus_${index}" class="muted" style="margin-top:10px; min-height:18px;">Haritada istediğiniz noktaya tıklayın.</div>
+                        <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+                            <button type="button" class="btn btn-primary" onclick="closeBranchMap(${index})">Konumu Kullan</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="branchAddressModal_${index}" class="modal hidden" style="z-index: 10001; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center;">
                     <div style="background:#fff; width:90%; max-width:500px; padding:20px; border-radius:12px; position:relative; max-height:90vh; overflow-y:auto; margin: auto;">
                         <button type="button" onclick="document.getElementById('branchAddressModal_${index}').classList.add('hidden')" style="position:absolute; top:15px; right:15px; background:none; border:none; font-size:20px; cursor:pointer;">&times;</button>
@@ -6826,6 +6843,125 @@ function adminHandleManualAddressChange(index) {
     const readonlyInput = document.getElementById("branchAddressReadonly_" + index);
     if(readonlyInput) {
         readonlyInput.value = adminBranches[index].address;
+    }
+}
+
+const branchLeafletMaps = {};
+const branchLeafletMarkers = {};
+
+function openBranchMap(index) {
+    const modal = document.getElementById('branchMapModal_' + index);
+    const mapEl = document.getElementById('branchMap_' + index);
+    const statusEl = document.getElementById('branchMapStatus_' + index);
+    if(!modal || !mapEl) return;
+
+    modal.classList.remove('hidden');
+    setTimeout(() => {
+        if(typeof L === 'undefined') {
+            if(statusEl) statusEl.textContent = 'Harita yüklenemedi. İnternet bağlantınızı kontrol edin.';
+            return;
+        }
+
+        let map = branchLeafletMaps[index];
+        if(!map) {
+            const branch = adminBranches[index] || {};
+            const hasLocation = Number.isFinite(Number(branch.lat)) && Number.isFinite(Number(branch.lng));
+            const center = hasLocation ? [Number(branch.lat), Number(branch.lng)] : [39.0, 35.0];
+            const zoom = hasLocation ? 15 : 6;
+            map = L.map(mapEl).setView(center, zoom);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap katkıda bulunanlar'
+            }).addTo(map);
+            branchLeafletMaps[index] = map;
+
+            if(hasLocation) {
+                branchLeafletMarkers[index] = L.circleMarker(center, { radius: 8, color: '#e63946', fillColor: '#e63946', fillOpacity: 0.9 }).addTo(map);
+            }
+
+            map.on('click', async (event) => {
+                const lat = event.latlng.lat;
+                const lng = event.latlng.lng;
+                adminBranches[index].lat = lat;
+                adminBranches[index].lng = lng;
+
+                if(branchLeafletMarkers[index]) map.removeLayer(branchLeafletMarkers[index]);
+                branchLeafletMarkers[index] = L.circleMarker([lat, lng], { radius: 8, color: '#e63946', fillColor: '#e63946', fillOpacity: 0.9 }).addTo(map);
+
+                const status = document.getElementById('branchStatus_' + index);
+                if(status) status.textContent = 'Konum: ' + lat.toFixed(4) + ', ' + lng.toFixed(4);
+                if(statusEl) statusEl.textContent = 'Konum seçildi. Adres bilgileri hazırlanıyor...';
+
+                await applyAdminBranchCoordinates(index, lat, lng);
+            });
+        }
+
+        map.invalidateSize();
+    }, 50);
+}
+
+function closeBranchMap(index) {
+    const modal = document.getElementById('branchMapModal_' + index);
+    if(modal) modal.classList.add('hidden');
+}
+
+async function applyAdminBranchCoordinates(index, lat, lng) {
+    const statusEl = document.getElementById('branchMapStatus_' + index);
+    const branchStatusEl = document.getElementById('branchStatus_' + index);
+    if(branchStatusEl) branchStatusEl.textContent = 'Konum: ' + lat.toFixed(4) + ', ' + lng.toFixed(4);
+
+    try {
+        const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lng) + '&zoom=18&addressdetails=1&accept-language=tr';
+        const response = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        const data = await response.json();
+
+        if(data && data.address) {
+            const a = data.address;
+            const province = a.province || a.state || a.region || '';
+            const district = a.town || a.district || a.county || a.city_district || '';
+            const neighborhood = a.neighbourhood || a.suburb || a.village || '';
+            const street = a.road || a.pedestrian || a.street || '';
+
+            const provinceSelect = document.getElementById('branchProvince_' + index);
+            if(provinceSelect && province) {
+                const provinceOption = [...provinceSelect.options].find(option => option.text.toLowerCase().includes(province.toLowerCase().replace(' ili', '')));
+                if(provinceOption) {
+                    provinceSelect.value = provinceOption.value;
+                    await adminHandleProvinceChange(index);
+
+                    const districtSelect = document.getElementById('branchDistrict_' + index);
+                    if(districtSelect && district) {
+                        const districtOption = [...districtSelect.options].find(option => option.text.toLowerCase().includes(district.toLowerCase().replace(' ilçesi', '')));
+                        if(districtOption) {
+                            districtSelect.value = districtOption.value;
+                            await adminHandleDistrictChange(index);
+
+                            const neighborhoodSelect = document.getElementById('branchNeighborhood_' + index);
+                            if(neighborhoodSelect && neighborhood) {
+                                const neighborhoodName = neighborhood.toLowerCase().replace(' mahallesi', '').replace(' mah.', '').replace(' mah', '');
+                                const neighborhoodOption = [...neighborhoodSelect.options].find(option => option.text.toLowerCase().includes(neighborhoodName));
+                                if(neighborhoodOption) {
+                                    neighborhoodSelect.value = neighborhoodOption.value;
+                                    adminHandleNeighborhoodChange(index);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            const streetInput = document.getElementById('branchStreet_' + index);
+            const buildingInput = document.getElementById('branchBuilding_' + index);
+            if(streetInput) streetInput.value = street;
+            if(buildingInput) buildingInput.value = a.house_number || '';
+            adminHandleManualAddressChange(index);
+            if(statusEl) statusEl.textContent = 'Konum ve adres bilgileri seçildi.';
+        } else {
+            if(statusEl) statusEl.textContent = 'Konum seçildi; açık adres bulunamadı.';
+        }
+    } catch(error) {
+        console.error(error);
+        if(statusEl) statusEl.textContent = 'Konum kaydedildi; adres otomatik alınamadı.';
     }
 }
 
