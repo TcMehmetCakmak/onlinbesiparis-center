@@ -63,6 +63,14 @@ Bu rehber, **Sümeyra Çanta** işletmesini sıfırdan açmak için gereken tüm
     Lisans sonu
     2026-11-19
 
+    Keskin Lokantası
+    Business Public Key
+    3d0e3484-e1d7-455d-9ed8-d3130772b9e0
+    Business Token
+    63e6a10fe003b154d1a23d875892cab9b67847dac31ab00ac21d8618e9db9f8d
+    Lisans sonu
+    2027-01-08
+
 ---
 
 ## 2. Adım: Merkezi Supabase'den `business_id` Değerini Alma
@@ -95,6 +103,9 @@ e61b21e1-b16c-4985-bbf0-3ec0712777e2
 Aşeren Manav
 business_id: de7a7238-f7d2-4bdb-b0e6-3da5676c96bf
 
+Keskin Lokantası
+business_id: 9b9ab655-55d4-4789-9d86-ca1cbb3b27bc
+
 
 ```
 
@@ -107,7 +118,7 @@ business_id: de7a7238-f7d2-4bdb-b0e6-3da5676c96bf
 1. **Ortak Operasyon Supabase** (`otxzntnfpkgeqlfswzcb`) projesini açın.
 2. Sol menüden **Authentication** → **Users** sayfasına gidin.
 3. Sağ üstten **Add User** → **Create new user** seçeneğine tıklayın:
-   - **Email:** `admin@sumeyracanta.com` (veya tercih ettiğiniz e-posta)
+   - **Email:** `admin@sumeyracanta.com` (veya tercih ettiğiniz e-posta) (admin@keskinlokantasi.com)
    - **Password:** İşletme sahibine vereceğiniz şifre
    - **Auto Confirm User:** İşaretli (Aktif) olsun
 4. **Create user** butonuna basın.
@@ -115,6 +126,7 @@ business_id: de7a7238-f7d2-4bdb-b0e6-3da5676c96bf
 fd95cdad-9dc1-4733-ac53-cc1302de2afc
 cakmak dürüm: 784468dc-587b-489f-a537-30c0b420ee73
 Aşeren Manav: 05fb7ba9-6bd5-4569-aeb3-7ecf3ac06dfa
+Keskin Lokantası: e214dd7c-9681-45b5-9843-48fb79f85be3
 ---
 
 ## 4. Adım: Ortak Operasyon Supabase'de Profil, Ayar ve Ürünleri Tanımlama
