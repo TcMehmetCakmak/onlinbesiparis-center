@@ -803,18 +803,6 @@ body.modal-open{
           <div id="shopNameHelp" class="muted">Dükkan adını değiştirmek için yukarıdaki alana tıklayın.</div>
         </div>
         <div><label>Telefon / WhatsApp</label><input id="settingPhone" maxlength="24" placeholder="+905xxxxxxxxx"></div>
-        <fieldset id="seoSettingsFields" disabled>
-          <legend>İşletme arama bilgileri</legend>
-          <label for="settingSeoDescription">İşletme açıklaması</label>
-          <textarea id="settingSeoDescription" maxlength="320" placeholder="İşletmeniz hakkında kısa ve gerçek bilgiler"></textarea>
-          <label for="settingSeoImage">İşletme görseli (HTTPS)</label>
-          <input id="settingSeoImage" type="url" placeholder="https://...">
-          <label><input id="settingSeoIndexable" type="checkbox"> Arama motorlarında listelensin</label>
-          <label><input id="settingSeoPublic" type="checkbox"> Halka açık işletme sayfası</label>
-          <p>Eczane kayıtları için ürün veya ilaç tanıtımı yayımlanmaz; arama motorlarında listeleme kapalıdır.</p>
-          <button class="btn btn-dark" type="button" onclick="saveSeoSettings()">Arama bilgilerini kaydet</button>
-        </fieldset>
-        <p id="seoSettingsStatus" role="status"></p>
         <div><label>Instagram Profili</label><input id="settingInstagram" maxlength="180" placeholder="https://instagram.com/cakmak-yazilim"></div>
         <div><label>Instagram Buton Yazısı</label><input id="settingInstagramLabel" maxlength="80" placeholder="@mehmet_cakmak_1907"></div>
         <div>
@@ -875,6 +863,21 @@ body.modal-open{
             <small>Seçildiğinde müşteri ekranında ayrıca gösterilir</small>
           </span>
         </label>
+      </div>
+
+      <div class="payment-method-admin-box">
+        <fieldset id="seoSettingsFields" disabled style="width:100%;">
+          <legend>İşletme arama bilgileri</legend>
+          <label for="settingSeoDescription">İşletme açıklaması</label>
+          <textarea id="settingSeoDescription" maxlength="320" placeholder="İşletmeniz hakkında kısa ve gerçek bilgiler"></textarea>
+          <label for="settingSeoImage">İşletme görseli (HTTPS)</label>
+          <input id="settingSeoImage" type="url" placeholder="https://...">
+          <label><input id="settingSeoIndexable" type="checkbox"> Arama motorlarında listelensin</label>
+          <label><input id="settingSeoPublic" type="checkbox"> Halka açık işletme sayfası</label>
+          <p>Eczane kayıtları için ürün veya ilaç tanıtımı yayımlanmaz; arama motorlarında listeleme kapalıdır.</p>
+          <button class="btn btn-dark" type="button" onclick="saveSeoSettings()">Arama bilgilerini kaydet</button>
+        </fieldset>
+        <p id="seoSettingsStatus" role="status"></p>
       </div>
 
       <div class="actions" style="justify-content:flex-end;margin-top:8px">
