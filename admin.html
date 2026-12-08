@@ -6561,13 +6561,13 @@ function renderBranches() {
                     <div><span class="muted" style="font-size:13px;" id="branchStatus_${index}">${b.lat ? 'Konum: ' + b.lat.toFixed(4) + ', ' + b.lng.toFixed(4) : 'Konum seçilmedi'}</span></div>
                 </div>
                 
-                <div id="branchMapModal_${index}" class="modal hidden" style="z-index:10002;">
-                    <div style="background:#fff; width:94%; max-width:760px; padding:16px; border-radius:12px; position:relative;">
+                <div id="branchMapModal_${index}" class="modal hidden" style="z-index:10002; padding:10px;">
+                    <div style="background:#fff; width:min(760px, calc(100vw - 20px)); max-height:calc(100dvh - 20px); padding:16px; border-radius:12px; position:relative; display:flex; flex-direction:column; overflow:hidden;">
                         <button type="button" onclick="closeBranchMap(${index})" style="position:absolute; top:10px; right:12px; z-index:1005; background:#fff; border:1px solid #ddd; border-radius:50%; width:36px; height:36px; font-size:20px; cursor:pointer;">&times;</button>
-                        <h2 style="margin:0 44px 12px 0; font-size:18px;">Haritadan Konum Seç</h2>
-                        <div id="branchMap_${index}" style="width:100%; height:420px; max-height:60vh; border-radius:10px; border:1px solid #ddd;"></div>
-                        <div id="branchMapStatus_${index}" class="muted" style="margin-top:10px; min-height:18px;">Haritada istediğiniz noktaya tıklayın.</div>
-                        <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+                        <h2 style="margin:0 44px 12px 0; font-size:18px; flex:none;">Haritadan Konum Seç</h2>
+                        <div id="branchMap_${index}" style="width:100%; height:clamp(240px, 55dvh, 420px); min-height:0; flex:none; border-radius:10px; border:1px solid #ddd; overflow:hidden;"></div>
+                        <div id="branchMapStatus_${index}" class="muted" style="margin-top:10px; min-height:18px; flex:none;">Haritada istediğiniz noktaya tıklayın.</div>
+                        <div style="margin-top:12px; display:flex; justify-content:flex-end; flex:none;">
                             <button type="button" class="btn btn-primary" onclick="closeBranchMap(${index})">Konumu Kullan</button>
                         </div>
                     </div>
@@ -6897,12 +6897,19 @@ function openBranchMap(index) {
         }
 
         map.invalidateSize();
+        requestAnimationFrame(() => map.invalidateSize());
+        setTimeout(() => map.invalidateSize(), 150);
     }, 50);
 }
 
 function closeBranchMap(index) {
     const modal = document.getElementById('branchMapModal_' + index);
     if(modal) modal.classList.add('hidden');
+
+    const map = branchLeafletMaps[index];
+    if(map) {
+        setTimeout(() => map.invalidateSize(), 50);
+    }
 }
 
 async function applyAdminBranchCoordinates(index, lat, lng) {
