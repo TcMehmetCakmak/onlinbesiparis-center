@@ -71,6 +71,14 @@ Bu rehber, **Sümeyra Çanta** işletmesini sıfırdan açmak için gereken tüm
     Lisans sonu
     2027-01-08
 
+    İnan Kebap Salonu
+    Business Public Key
+    e49d86ef-02da-4bd4-aef5-edcf715fba96
+    Business Token
+    e1f3cdacf7cfecdd74e58e106cbac20c17c97d7aceb0359dfeb2e6271638fcfe
+    Lisans sonu
+    2027-01-10
+
 ---
 
 ## 2. Adım: Merkezi Supabase'den `business_id` Değerini Alma
@@ -106,6 +114,9 @@ business_id: de7a7238-f7d2-4bdb-b0e6-3da5676c96bf
 Keskin Lokantası
 business_id: 9b9ab655-55d4-4789-9d86-ca1cbb3b27bc
 
+İnan Kebap Salonu
+business_id: 1a011ee0-76df-4bbb-9ec5-e188fd66e0ad
+
 
 ```
 
@@ -127,6 +138,7 @@ fd95cdad-9dc1-4733-ac53-cc1302de2afc
 cakmak dürüm: 784468dc-587b-489f-a537-30c0b420ee73
 Aşeren Manav: 05fb7ba9-6bd5-4569-aeb3-7ecf3ac06dfa
 Keskin Lokantası: e214dd7c-9681-45b5-9843-48fb79f85be3
+İnan Kebap Salonu: a8e1b26f-8c5f-4414-b0ed-7f8784c632de
 ---
 
 ## 4. Adım: Ortak Operasyon Supabase'de Profil, Ayar ve Ürünleri Tanımlama
