@@ -1,0 +1,26 @@
+{
+  "id": "/pwa/talip-doner",
+  "name": "Talip Döner",
+  "short_name": "Talip Döner",
+  "description": "Talip Döner online sipariş uygulaması",
+  "lang": "tr",
+  "start_url": "/talip-doner/",
+  "scope": "/talip-doner/",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#e63946",
+  "icons": [
+    {
+      "src": "icon-192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

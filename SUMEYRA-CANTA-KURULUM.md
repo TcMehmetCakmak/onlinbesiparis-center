@@ -79,6 +79,14 @@ Bu rehber, **Sümeyra Çanta** işletmesini sıfırdan açmak için gereken tüm
     Lisans sonu
     2027-01-10
 
+    Talip Döner
+    Business Public Key
+    4cbe0529-9349-43d6-bb7b-e8bb6ca5fa32
+    Business Token
+    7a99e3772317dafb6469ae0c92a44a23f94b0441ed6af0342985e7ac20a787d9
+    Lisans sonu
+    2027-01-10
+
 ---
 
 ## 2. Adım: Merkezi Supabase'den `business_id` Değerini Alma
@@ -117,6 +125,9 @@ business_id: 9b9ab655-55d4-4789-9d86-ca1cbb3b27bc
 İnan Kebap Salonu
 business_id: 1a011ee0-76df-4bbb-9ec5-e188fd66e0ad
 
+Talip Döner
+business_id: 322c6637-94bc-4921-a897-5028b1d70fb6
+
 
 ```
 
@@ -139,6 +150,7 @@ cakmak dürüm: 784468dc-587b-489f-a537-30c0b420ee73
 Aşeren Manav: 05fb7ba9-6bd5-4569-aeb3-7ecf3ac06dfa
 Keskin Lokantası: e214dd7c-9681-45b5-9843-48fb79f85be3
 İnan Kebap Salonu: a8e1b26f-8c5f-4414-b0ed-7f8784c632de
+Talip Döner: 9b4396a6-0763-492c-82c7-b71855249b6d
 ---
 
 ## 4. Adım: Ortak Operasyon Supabase'de Profil, Ayar ve Ürünleri Tanımlama
